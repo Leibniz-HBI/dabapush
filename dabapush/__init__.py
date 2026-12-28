@@ -166,6 +166,7 @@ readers and `dabapush_writers` for writers. Both expect `Configuration`-subclass
 __version__ = "0.4.0-alpha10"
 
 from .Reader import (
+    CSVReaderConfiguration,
     NDJSONReaderConfiguration,
     TegracliReaderConfiguration,
     TwacapicReaderConfiguration,
