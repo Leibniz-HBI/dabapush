@@ -1,3 +1,4 @@
+from .CSVReader import CSVReaderConfiguration
 from .NDJSONReader import NDJSONReaderConfiguration
 from .Reader import ReaderConfiguration
 from .tegracli_reader import TegracliReaderConfiguration
