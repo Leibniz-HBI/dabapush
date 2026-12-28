@@ -69,6 +69,26 @@ To run the newly configured job, please call:
 dabapush run default
 ```
 
+### Reading CSV files
+
+To convert all `*.csv` files under `input/` to newline-delimited JSON, run
+these commands in a project directory with an unused job name (`imports` here).
+
+```bash
+dabapush reader add CSV imports -p read_path=input
+dabapush writer add NDJSON imports
+dabapush run imports
+```
+
+The reader searches subdirectories and respects `.dabapushignore`. Each UTF-8
+file can have its own header and an optional byte order mark. The first nonblank
+row supplies the column names. Values stay strings, preserving leading zeros
+and empty fields. Duplicate column names and rows with the wrong number of
+fields raise an error.
+
+To read semicolon-separated text files, add `-p 'pattern=*.txt' -p 'delimiter=;'`
+to the `reader add` command.
+
 ## Ignore Files
 
 You can add a `.dabapushignore` file to your project directory to ignore files and directories that should not be processed by dabapush.
