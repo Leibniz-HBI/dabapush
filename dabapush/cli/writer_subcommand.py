@@ -1,11 +1,14 @@
 """CLI subcommands for writer manipulation"""
 
 # pylint: disable=W0622
+from functools import partial
 from typing import List
 
 import click
 
 from dabapush.Dabapush import Dabapush
+
+from .completion import shell_complete
 
 
 # Writer
@@ -19,6 +22,7 @@ def writer():
     "--parameter",
     "-p",
     multiple=True,
+    shell_complete=partial(shell_complete, kind="writer"),
     help="supply additional configuration detail in a key value format, e.g. port=1234.",
 )
 @click.argument("type")
@@ -57,6 +61,7 @@ def list(ctx):
     "-p",
     multiple=True,
     type=click.STRING,
+    shell_complete=partial(shell_complete, kind="writer"),
     help="add onfiguration in a key value format, e.g. pattern='*.ndjson'.",
 )
 @click.argument("name")

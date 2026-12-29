@@ -1,11 +1,14 @@
 """CLI subcommands for reader manipulation"""
 
 # pylint: disable=W0622
+from functools import partial
 from typing import List
 
 import click
 
 from dabapush.Dabapush import Dabapush
+
+from .completion import shell_complete
 
 
 # Reader
@@ -19,6 +22,7 @@ def reader():
     "--parameter",
     "-p",
     multiple=True,
+    shell_complete=partial(shell_complete, kind="reader"),
     help="add configuration for the reader in a key value format, e.g. pattern='*.ndjson'.",
 )
 @click.argument("type")
@@ -57,6 +61,7 @@ def list(ctx):
     "-p",
     multiple=True,
     type=click.STRING,
+    shell_complete=partial(shell_complete, kind="reader"),
     help="add configuration for the reader in a key value format, e.g. pattern='*.ndjson'.",
 )
 @click.argument("name")
